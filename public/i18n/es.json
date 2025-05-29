@@ -1,0 +1,11 @@
+{
+  "HOME": "Home",
+  "REGISTRAZIONE": "Iniciar sesión",
+  "LOGIN": "Acceder",
+  "NOME": "Nombre",
+  "COGNOME": "Apellido",
+  "EMAIL": "Tu correo electrónico",
+  "PLACEHOLDER-NOME": "Introduce tu nombre",
+  "PLACEHOLDER-COGNOME": "Introduce tu apellido",
+  "PLACEHOLDER-EMAIL": "Introduce tu correo electrónico"
+}

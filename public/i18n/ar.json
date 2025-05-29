@@ -1,0 +1,11 @@
+{
+  "HOME": "Home",
+  "REGISTRAZIONE": "اشترك الآن",
+  "LOGIN": "تسجيل الدخول",
+  "NOME": "الاسم",
+  "COGNOME": "اللقب",
+  "EMAIL": "الايميل",
+  "PLACEHOLDER-NOME": "أدخل اسمك",
+  "PLACEHOLDER-COGNOME": "أدخل اسمك الأخير",
+  "PLACEHOLDER-EMAIL": "البريد الإلكتروني"
+}

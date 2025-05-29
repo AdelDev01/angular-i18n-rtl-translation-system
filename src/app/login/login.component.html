@@ -1,0 +1,57 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+
+
+<div class="h-[calc(100vh-var(--nav-h))] mx-5 md:mx-0 flex bg-gray-700 items-center justify-center" [attr.dir]="isRtl ? 'rtl' : 'ltr'">
+
+  <div class="w-[40vw] max-h-[80vh] flex flex-col bg-white items-center justify-center rounded shadow-md">
+
+    <form class="p-6 w-full flex flex-col gap-10 overflow-auto flex-grow rounded">
+      
+      <div class="flex flex-col gap-4 items-center justify-between md:flex-row">
+        <label for="name" class="text-sm" style="font-family: 'Montserrat', sans-serif;">
+          {{ "NOME" | translate }}:
+        </label>
+        <input
+          id="name"
+          class="w-[55vw] p-2.5 bg-white border border-gray-400 placeholder-gray-400 text-sm rounded-lg focus:outline-none focus:ring-1 focus:ring-blue-300 focus:border-blue-300"
+          [placeholder]="'PLACEHOLDER-NOME' | translate"
+          required
+        />
+      </div>
+
+      <hr class="border-t border-gray-300 my-[2px]" />
+
+      <div class="flex flex-col gap-4 items-center justify-between md:flex-row">
+        <label for="surname" class="text-sm" style="font-family: 'Montserrat', sans-serif;">
+          {{ "COGNOME" | translate }}:
+        </label>
+        <input
+          id="surname"
+          class="w-[55vw] p-2.5 bg-white border border-gray-400 placeholder-gray-400 text-sm rounded-lg focus:outline-none focus:ring-1 focus:ring-blue-300 focus:border-blue-300"
+          [placeholder]="'PLACEHOLDER-COGNOME' | translate"
+          required
+        />
+      </div>
+
+      <hr class="border-t border-gray-300 my-[2px]" />
+
+      <div class="flex flex-col gap-4 items-center justify-between md:flex-row">
+        <label for="email" class="text-sm" style="font-family: 'Montserrat', sans-serif;">
+          {{ "EMAIL" | translate }}:
+        </label>
+        
+        <input
+          id="email"
+          class="w-[55vw] p-2.5 bg-white border border-gray-400 placeholder-gray-400 text-sm rounded-lg focus:outline-none focus:ring-1 focus:ring-blue-300 focus:border-blue-300"
+          [placeholder]="'PLACEHOLDER-EMAIL' | translate"
+          required
+        />
+      </div>
+
+    </form>
+
+  </div>
+</div>

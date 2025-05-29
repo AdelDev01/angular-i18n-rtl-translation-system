@@ -1,4 +1,11 @@
 {
-  "HELLO": "Hello world",
-  "WELCOME": "Welcome to the app"
+  "HOME": "Home",
+  "REGISTRAZIONE": "Sign up",
+  "LOGIN": "Log in",
+  "NOME": "Name",
+  "COGNOME": "Last name",
+  "EMAIL": "Your Email",
+  "PLACEHOLDER-NOME": "Enter your name",
+  "PLACEHOLDER-COGNOME": "Enter your last name",
+  "PLACEHOLDER-EMAIL": "Enter your e-mail"
 }
