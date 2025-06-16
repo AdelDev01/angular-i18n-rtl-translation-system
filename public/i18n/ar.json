@@ -1,11 +1,17 @@
 {
   "HOME": "Home",
   "REGISTRAZIONE": "اشترك الآن",
+  "CONFERMA-REGISTRAZIONE": "سجل الآن",
   "LOGIN": "تسجيل الدخول",
+  "CONFERMA-LOGIN": "تسجيل الدخول",
   "NOME": "الاسم",
   "COGNOME": "اللقب",
   "EMAIL": "الايميل",
+  "PASSWORD": "كلمة السر",
+  "CONFERMA-PASSWORD": "تأكيد كلمة المرور",
   "PLACEHOLDER-NOME": "أدخل اسمك",
   "PLACEHOLDER-COGNOME": "أدخل اسمك الأخير",
-  "PLACEHOLDER-EMAIL": "البريد الإلكتروني"
+  "PLACEHOLDER-EMAIL": "البريد الإلكتروني",
+  "PLACEHOLDER-PASSWORD": "أدخل كلمة المرور",
+  "PLACEHOLDER-CONFERMA-PASSWORD": "إعادة إدخال كلمة المرور الخاصة بك"
 }

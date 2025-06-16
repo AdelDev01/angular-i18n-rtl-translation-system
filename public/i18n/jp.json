@@ -1,0 +1,17 @@
+{
+  "HOME": "Home",
+  "REGISTRAZIONE": "登録",
+  "CONFERMA-REGISTRAZIONE": "今すぐ登録",
+  "LOGIN": "ログイン",
+  "CONFERMA-LOGIN": "ログイン",
+  "NOME": "名称",
+  "COGNOME": "苗字",
+  "EMAIL": "メールアドレス",
+  "PASSWORD": "パスワード",
+  "CONFERMA-PASSWORD": "パスワードの確認",
+  "PLACEHOLDER-NOME": "名前を入力",
+  "PLACEHOLDER-COGNOME": "苗字を入力",
+  "PLACEHOLDER-EMAIL": "メールアドレスを入力してください。",
+  "PLACEHOLDER-PASSWORD": "パスワードを入力",
+  "PLACEHOLDER-CONFERMA-PASSWORD": "パスワードの再入力"
+}

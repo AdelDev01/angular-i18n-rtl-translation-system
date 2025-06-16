@@ -1,11 +1,17 @@
 {
   "HOME": "Home",
   "REGISTRAZIONE": "Iniciar sesión",
+  "CONFERMA-REGISTRAZIONE": "Regístrate ahora",
   "LOGIN": "Acceder",
+  "CONFERMA-LOGIN": "Entrar",
   "NOME": "Nombre",
   "COGNOME": "Apellido",
   "EMAIL": "Tu correo electrónico",
+  "PASSWORD": "Tu contraseña",
+  "CONFERMA-PASSWORD": "Confirme tu contraseña",
   "PLACEHOLDER-NOME": "Introduce tu nombre",
   "PLACEHOLDER-COGNOME": "Introduce tu apellido",
-  "PLACEHOLDER-EMAIL": "Introduce tu correo electrónico"
+  "PLACEHOLDER-EMAIL": "Introduce tu correo electrónico",
+  "PLACEHOLDER-PASSWORD": "Introduce tu contraseña",
+  "PLACEHOLDER-CONFERMA-PASSWORD": "Vuelva a introducir su contraseña"
 }

@@ -1,11 +1,17 @@
 {
   "HOME": "Home",
   "REGISTRAZIONE": "Sign up",
-  "LOGIN": "Log in",
+  "CONFERMA-REGISTRAZIONE": "Sign up now",
+  "LOGIN": "Log In",
+  "CONFERMA-LOGIN": "Log In",
   "NOME": "Name",
   "COGNOME": "Last name",
   "EMAIL": "Your Email",
-  "PLACEHOLDER-NOME": "Enter your name",
-  "PLACEHOLDER-COGNOME": "Enter your last name",
-  "PLACEHOLDER-EMAIL": "Enter your e-mail"
+  "PASSWORD": "Your password",
+  "CONFERMA-PASSWORD": "Confirm your password",
+  "PLACEHOLDER-NOME": "Name",
+  "PLACEHOLDER-COGNOME": "Last name",
+  "PLACEHOLDER-EMAIL": "E-mail",
+  "PLACEHOLDER-PASSWORD": "Password",
+  "PLACEHOLDER-CONFERMA-PASSWORD": "Re-enter your password"
 }

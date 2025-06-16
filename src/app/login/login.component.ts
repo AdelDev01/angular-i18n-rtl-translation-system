@@ -1,15 +1,19 @@
 import { Component, OnInit } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { LanguageService } from '../services/language.service';
+import { LucideAngularModule, Globe, Mail, Lock } from 'lucide-angular';
+
 
 @Component({
   selector: 'app-login',
   standalone: true,
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.css'],
-  imports: [TranslatePipe]
+  imports: [TranslatePipe, LucideAngularModule]
 })
 export class LoginComponent implements OnInit {
+  readonly Mail = Mail
+  readonly Lock = Lock
 
     currentLanguage = 'it';
   isRtl = false;

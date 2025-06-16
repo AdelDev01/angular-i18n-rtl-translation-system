@@ -3,24 +3,29 @@ import { Component, OnInit } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { TranslatePipe,TranslateService } from '@ngx-translate/core';
 import { LanguageService } from './services/language.service';
+import { RouterModule } from '@angular/router';
+import { LucideAngularModule, Globe, Mail, ArrowLeft } from 'lucide-angular';
 
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, CommonModule, TranslatePipe],
+  imports: [RouterOutlet, CommonModule, TranslatePipe, RouterModule, LucideAngularModule],
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.css']
 })
 export class AppComponent implements OnInit {
-  title = 'hello-world';
+  title = 'world-youth-day';
+  readonly Globe = Globe;
+  readonly Mail = Mail;
+  readonly ArrowLeft = ArrowLeft;
 
   currentLanguage = "it";
   isRtl = false;
   
   constructor(private translate: TranslateService, private languageService: LanguageService)
   {
-    this.translate.addLangs(['it', 'en', 'es', 'ar']);
+    this.translate.addLangs(['it', 'en', 'es', 'ar','jp']);
     this.translate.setDefaultLang('it');
   }
   

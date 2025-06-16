@@ -1,11 +1,17 @@
 {
   "HOME": "Home",
   "REGISTRAZIONE": "Registrati",
+  "CONFERMA-REGISTRAZIONE": "Registrati ora",
   "LOGIN": "Login",
+  "CONFERMA-LOGIN": "Accedi",
   "NOME": "Nome",
   "COGNOME": "Cognome",
   "EMAIL": "La tua e-mail",
+  "PASSWORD": "La tua password",
+  "CONFERMA-PASSWORD": "Conferma La tua password",
   "PLACEHOLDER-NOME": "Inserisci il tuo nome",
   "PLACEHOLDER-COGNOME": "Inserisci il tuo cognome",
-  "PLACEHOLDER-EMAIL": "Inserisci la tua e-mail"
+  "PLACEHOLDER-EMAIL": "Inserisci la tua e-mail",
+  "PLACEHOLDER-PASSWORD": "Inserisci la tua password",
+  "PLACEHOLDER-CONFERMA-PASSWORD": "Inserisci nuovamente la tua password"
 }
