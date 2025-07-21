@@ -10,7 +10,7 @@ import { LucideAngularModule, Globe, Mail, ArrowLeft } from 'lucide-angular';
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, CommonModule, TranslatePipe, RouterModule, LucideAngularModule],
+  imports: [RouterOutlet, CommonModule, RouterModule, LucideAngularModule, TranslatePipe],
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.css']
 })
@@ -25,7 +25,7 @@ export class AppComponent implements OnInit {
   
   constructor(private translate: TranslateService, private languageService: LanguageService)
   {
-    this.translate.addLangs(['it', 'en', 'es', 'ar','jp']);
+    this.translate.addLangs(['it', 'en', 'es', 'ar','jp','kr','fr','pt','de']);
     this.translate.setDefaultLang('it');
   }
   

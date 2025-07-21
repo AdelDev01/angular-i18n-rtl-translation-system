@@ -1,0 +1,15 @@
+::ng-deep ng-select .ng-value-container {
+  justify-content: center;
+  text-align: center;
+}
+
+.required::after {
+  content: " *";
+  color: red;
+  font-weight: bold;
+}
+
+.rtl-after::after {
+  content: '-';
+  margin-left: 4px;
+}

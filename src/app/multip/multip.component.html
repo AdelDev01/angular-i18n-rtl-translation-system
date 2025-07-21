@@ -1,0 +1,1065 @@
+<div class="min-h-screen bg-gray-200 " [attr.dir]="isRtl ? 'rtl' : 'ltr'">
+
+    <div class="flex justify-center items-start pt-3">
+        <div class="bg-white w-[76.4vw] h-[21vh] shadow-lg rounded flex items-center justify-between px-[2vw]"
+            [dir]="isRtl ? 'rtl' : 'ltr'">
+
+            <a routerLink="/home">
+            <img src="assets/gmgLogo_en.png"
+                alt="Pilgrim"
+                class="h-[120px] w-auto object-contain cursor-pointer" />
+            </a>
+
+            <div class="flex items-center space-x-2"
+                [class.flex-row-reverse]="isRtl"
+                [class.space-x-reverse]="isRtl">
+
+                <ng-container *ngIf="!isRtl">
+                    <span class="text-[45px] font-bold text-[#0767a1]">{{ "PILGRIM-REGISTRATION" | translate }}</span>
+                    <span class="text-[45px] font-sm text-[#0767a1]">&nbsp;- {{ "PHASE" | translate }}</span>
+                </ng-container>
+
+                <ng-container *ngIf="isRtl">
+                    <span class="text-[45px] font-sm text-[#0767a1]">
+                    &nbsp;-&nbsp;{{ "PHASE" | translate }}
+                    </span>
+                    <span class="text-[45px] font-bold text-[#0767a1]">
+                    {{ "PILGRIM-REGISTRATION" | translate }}
+                    </span>
+                </ng-container>
+
+            </div>
+
+        </div>
+    </div>
+
+    <div class="flex justify-center text-center pt-3">
+        <div class="w-[76.4vw]">
+            <div class="flex w-full">
+                <button 
+                  class="flex-1 py-4 text-white text-lg font-semibold border-r border-white rounded-tl hover:bg-[#005A70] transition cursor-pointer"
+                  [ngClass]="activeStep === 1 ? 'bg-[#005A70]' : 'bg-[#00c0ef]'"
+                  (click)="setStep(1)">
+                  {{ "GROUP" | translate }}
+                </button>
+                <button 
+                  class="flex-1 py-4 text-white text-lg font-semibold border-r border-white hover:bg-[#005A70] transition cursor-pointer"
+                  [ngClass]="activeStep === 2 ? 'bg-[#005A70]' : 'bg-[#00c0ef]'"
+                  (click)="setStep(2)">
+                  {{ "GROUP-LEADER" | translate }}
+                </button>
+                <button 
+                  class="flex-1 py-4 text-white text-lg font-semibold border-r border-white hover:bg-[#005A70] transition cursor-pointer"
+                  [ngClass]="activeStep === 3 ? 'bg-[#005A70]' : 'bg-[#00c0ef]'"
+                  (click)="setStep(3)">
+                  {{ "SECOND-GROUP-LEADER" | translate }}
+                </button>
+                <button 
+                  class="flex-1 py-4 text-white text-lg font-semibold rounded-tr hover:bg-[#005A70] transition cursor-pointer"
+                  [ngClass]="activeStep === 4 ? 'bg-[#005A70]' : 'bg-[#00c0ef]'"
+                  (click)="setStep(4)">
+                  {{ "ADDITIONAL-INFO" | translate }}
+                </button>
+            </div>
+            <div class="bg-gray-100 w-full py-8 justify-center flex flex-col rounded-t">
+                <div class="flex flex-col items-center justify-center space-y-4">
+                    <div class="flex items-center justify-center space-x-4">
+                        <span class="text-lg border-[6px] border-orange-500 bg-orange-500 text-white rounded-full w-11 h-11 flex items-center justify-center ring-4 ring-orange-300">{{activeStep}}/4</span>
+                        <span class="text-3xl text-[#0767a1]">{{ getStepTitleKey() | translate }}</span>
+                    </div>
+                    <span class="px-8 text-lg">
+                    {{ stepDescriptions[activeStep - 1] }}
+                    </span>
+                    <span *ngIf="activeStep === 3" class="text-sm">
+                        {{ "SECOND-DESCRIPTION" | translate }}
+                    </span>
+                </div>
+
+
+                <!-- Step 1 Form -->
+                <form *ngIf="activeStep === 1" class="w-full max-w-4xl py-5">
+                    <div class="bg-[#00c0ef] w-[76.4vw] flex flex-col justify-center items-center pl-[7px]">
+                        <div class="bg-white w-[75.9vw] flex flex-col justify-center items-center">
+                            <form class="w-full max-w-4xl py-5">
+                                <div class="flex flex-col space-y-4">
+                                    <label class="flex items-center justify-between w-full">
+                                        <span class="text-lg font-medium mr-5 w-40 text-left" [class.required]="true" [class.text-right]="isRtl">{{ "GROUP-NAME" | translate }}</span>
+                                        <div class="flex items-center space-x-2">
+                                            <input type="text" class="bg-gray-100 shadow shadow-sm rounded-lg px-3 py-2 w-[24vw]" />
+                                            <span 
+                                                class="bg-white border border-5 text-[#C8DDF6] rounded-full font-bold justify-center w-9 h-9 text-lg cursor-pointer" 
+                                                title="Info"
+                                                (click)="showGroupNameInfo = !showGroupNameInfo"
+                                            >?</span>
+                                        </div>
+                                    </label>
+                                    <div *ngIf="showGroupNameInfo" class="w-full flex justify-end text-left">
+                                        <div class="bg-[#E9F7FF] text-gray-600 rounded px-4 py-2 mt-2 w-[60vw] text-sm shadow">
+                                            {{ "GROUP-NAME-DESCRIPTION" | translate }}
+                                        </div>
+                                    </div>
+                                    <hr class="border-t border-gray-300 my-4" />
+                                    <label class="flex items-center justify-between w-full">
+                                        <span class="text-lg font-medium mr-4 w-40 text-left" [class.required]="true" [class.text-right]="isRtl">{{ "COUNTRY" | translate }}</span>
+                                        <div class="flex items-center space-x-2">
+                                            <ng-select [items]="countries"
+                                                bindLabel="name"
+                                                bindValue="id"
+                                                [placeholder]="'NO-OPTION-SELECTED' | translate"
+                                                class="w-[24vw] bg-gray-100 shadow shadow-sm rounded-lg"
+                                                [dropdownPosition]="'top'"
+                                                >
+                                            </ng-select>
+                                            <span 
+                                                class="bg-white border border-5 text-[#C8DDF6] rounded-full font-bold justify-center w-9 h-9 text-lg cursor-pointer" 
+                                                title="Info"
+                                                (click)="showCountryInfo = !showCountryInfo"
+                                            >?</span>
+                                        </div>
+                                    </label>
+                                    <div *ngIf="showCountryInfo" class="w-full flex justify-end text-left">
+                                        <div class="bg-[#E9F7FF] text-gray-600 rounded px-4 py-2 mt-2 w-[60vw] text-sm shadow">
+                                            {{ "COUNTRY-DESCRIPTION" | translate }}
+                                        </div>
+                                    </div>
+                                    <hr class="border-t border-gray-300 my-4" />
+                                    <label class="flex items-center justify-between w-full">
+                                    <span class="text-lg font-medium mr-4 text-left" [class.text-right]="isRtl">{{ "TOWN" | translate }}</span>
+                                    <div class="flex items-center space-x-2">
+                                        <input type="text" class="bg-gray-100 shadow shadow-sm rounded-lg px-3 py-2 w-[24vw]" />
+                                        <span 
+                                            class="bg-white border border-5 text-[#C8DDF6] rounded-full font-bold justify-center w-9 h-9 text-lg cursor-pointer" 
+                                            title="Info"
+                                            (click)="showTownInfo = !showTownInfo"
+                                        >?</span>
+                                    </div>
+                                    </label>
+                                    <div *ngIf="showTownInfo" class="w-full flex justify-end text-left">
+                                        <div class="bg-[#E9F7FF] text-gray-600 rounded px-4 py-2 mt-2 w-[60vw] text-sm shadow">
+                                            {{ "TOWN-DESCRIPTION" | translate }}
+                                        </div>
+                                    </div>
+                                    <hr class="border-t border-gray-300 my-4" />
+                                    <label class="flex items-center justify-between w-full">
+                                        <span class="text-lg font-medium mr-4 w-80 text-left" [class.required]="true" [class.text-right]="isRtl">{{ "FIRST-LANGUAGE" | translate }}</span>
+                                        <div class="flex flex-col items-center space-y-4 w-[28.5vw]">
+                                            <label class="flex items-center space-x-1 cursor-pointer gap-1">
+                                                <input type="radio" name="opzioni" value="1" class="form-radio w-5 h-5" />
+                                                <ng-select [items]="languages"
+                                                bindLabel="label"
+                                                bindValue="value"
+                                                [placeholder]="'NO-OPTION-SELECTED' | translate"
+                                                class="w-[24vw] bg-gray-100 shadow shadow-sm rounded-lg"
+                                                [dropdownPosition]="'top'"
+                                                >
+                                                </ng-select>
+                                                <span 
+                                            class="bg-white border-5 text-[#C8DDF6] rounded-full font-bold justify-center w-9 h-9 text-lg cursor-pointer" 
+                                            title="Info"
+                                            (click)="showLanguageInfo = !showLanguageInfo"
+                                            >?</span>
+                                            </label>
+                                            <label class="flex items-center space-x-1 cursor-pointer pr-[21.3vw] gap-1">
+                                                <input type="radio" name="opzioni" value="2" class="form-radio w-5 h-5"/>
+                                                <span>{{ "MULTILINGUAL" | translate }}</span>
+                                            </label>
+                                            <div *ngIf="showLanguageInfo" class="w-full flex justify-end text-left">
+                                                <div class="bg-[#E9F7FF] text-gray-600 rounded px-4 py-2 mt-2 w-[60vw] text-sm shadow">
+                                                    {{ "FIRST-LANGUAGE-DESCRIPTION" | translate }}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </label>
+                                    <hr class="border-t border-gray-300 my-4" />
+                                    <label class="flex flex-col justify-between w-full gap-3">
+                                        <span class="text-lg font-medium mr-4 w-40 text-left" [class.required]="true" [class.text-right]="isRtl">{{ "TYPE-OF-GROUP" | translate }}</span>
+                                        <div class="flex space-x-8 max-w-[900px] pt-2">
+                                            <div class="flex flex-col space-y-9 justify-start">
+                                                <input type="radio" name="opzioni" value="1" class="form-radio w-5 h-5" />
+                                                <input type="radio" name="opzioni" value="2" class="form-radio w-5 h-5" />
+                                                <input type="radio" name="opzioni" value="3" class="form-radio w-5 h-5" />
+                                                <input type="radio" name="opzioni" value="4" class="form-radio w-5 h-5" />
+                                                <input type="radio" name="opzioni" value="5" class="form-radio w-5 h-5" />
+                                            </div>
+
+                                            <div class="flex flex-col space-y-8 justify-start w-[300px]">
+                                                <span>{{ "NATIONAL-GROUP" | translate }}</span>
+                                                <span>{{ "DIOCESAN-GROUP" | translate }}</span>
+                                                <span>{{ "PARISH-GROUP" | translate }}</span>
+                                                <span>{{ "MOVEMENT-COMMUNITY-ASSOCIATION" | translate }}</span>
+                                                <span>{{ "OTHER" | translate }}</span>
+                                            </div>
+                                            <div class="flex flex-col space-y-4 pt-9 justify-start w-[30.7vw]">
+                                                <div></div>
+                                                <input type="text" class="bg-gray-100 shadow shadow-sm rounded-lg px-3 py-2 w-full placeholder:text-gray-400" [placeholder]="'PLACEHOLDER-DIOCESAN' | translate" />
+                                                <div class="flex items-center space-x-4">
+                                                    <input type="text" class="bg-gray-100 shadow shadow-sm rounded-lg px-3 py-2 w-[12vw] placeholder:text-gray-400"  [placeholder]="'PLACEHOLDER-PARISH' | translate" />
+                                                    <span>{{ "DIOCESE" | translate }}</span>
+                                                    <input type="text" class="bg-gray-100 shadow shadow-sm rounded-lg px-3 py-2 w-[13vw] placeholder:text-gray-400"  [placeholder]="'PLACEHOLDER-DIOCESAN' | translate" />
+                                                </div>
+                                                <input type="text" class="bg-gray-100 shadow shadow-sm rounded-lg px-3 py-2 w-full placeholder:text-gray-400" [placeholder]="'PLACEHOLDER-COMMUNITY' | translate"  />
+                                                <input type="text" class="bg-gray-100 shadow shadow-sm rounded-lg px-3 py-2 w-full placeholder:text-gray-400"  [placeholder]="'PLACEHOLDER-OTHER' | translate" />
+                                            </div>
+                                        </div>
+                                    </label>
+                                        <hr class="border-t border-gray-300 my-4" />
+                                        <label class="flex items-center justify-between w-full">
+                                        <span class="text-lg font-medium mr-4 w-80 text-left" [class.required]="true" [class.text-right]="isRtl">{{ "PARTICIPANTS" | translate }}</span>
+                                        <div class="flex items-center space-x-2 justify-center w-[calc(100%-17rem)]"> 
+                                            <input type="text" [placeholder]="'PLACEHOLDER-NUMBER-OF-PARTICIPANTS' | translate" class="bg-gray-100 shadow shadow-sm rounded-lg px-3 py-2 w-[10vw] placeholder:text-[#B5BAC0]" />
+                                            <span 
+                                            class="bg-white border-5 text-[#C8DDF6] rounded-full font-bold justify-center w-9 h-9 text-lg cursor-pointer" 
+                                            title="Info"
+                                            (click)="showNumberInfo = !showNumberInfo"
+                                            >?</span>
+                                        </div>
+                                </label>
+                                <div *ngIf="showNumberInfo" class="w-full flex justify-end text-left">
+                                    <div class="bg-[#E9F7FF] text-gray-600 rounded px-4 py-2 mt-2 w-[60vw] text-sm shadow">
+                                        {{ "DESCRIPTION-PARTICIPANTS" | translate }}
+                                    </div>
+                                </div>
+                                <hr class="border-t border-gray-300 my-4" />
+                            </div>
+                        </form>
+                    </div>
+                    </div>
+                </form>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                <!-- Step 2 Form -->
+                <form *ngIf="activeStep === 2" class="w-full max-w-4xl py-5">
+                <div class="bg-[#00c0ef] w-[76.4vw] flex flex-col justify-center items-center pl-[7px]">
+                    <div class="bg-white w-[75.9vw] flex flex-col justify-center items-center">
+                        <form class="w-full max-w-4xl py-5">
+                            <div class="flex flex-col space-y-4">
+                                <label class="flex items-center justify-between w-full">
+                                    <span class="text-lg font-medium mr-5 text-left" [class.text-right]="isRtl">{{ "FORM-OF-ADDRESS" | translate }}</span>
+                                    <div class="flex items-center space-x-2 pr-11" [class.pl-11]="isRtl">
+                                        <ng-select [items]="formOfAddress"
+                                        bindLabel="label"
+                                        bindValue="value"
+                                        [placeholder]="'NO-OPTION-SELECTED' | translate"
+                                        class="w-[24vw] bg-gray-100 shadow shadow-sm rounded-lg"
+                                        [dropdownPosition]="'top'"
+                                        >
+                                        </ng-select>
+                                    </div>
+                                </label>
+                                <hr class="border-t border-gray-300 my-4" />
+                                <label class="flex items-center justify-between w-full">
+                                    <span class="text-lg font-medium mr-4 w-40 text-left" [class.required]="true" [class.text-right]="isRtl">{{ "GIVEN-NAME" | translate }}</span>
+                                    <div class="flex items-center space-x-2">
+                                        <input type="text" class="bg-gray-100 shadow shadow-sm rounded-lg px-3 py-2 w-[24vw]" />
+                                        <span 
+                                            class="bg-white border-5 text-[#C8DDF6] rounded-full font-bold justify-center w-9 h-9 text-lg cursor-pointer" 
+                                            title="Info"
+                                            (click)="showNameInfo = !showNameInfo"
+                                        >?</span>
+                                    </div>
+                                </label>
+                                <div *ngIf="showNameInfo" class="w-full flex justify-end text-left">
+                                    <div class="bg-[#E9F7FF] text-gray-600 rounded px-4 py-2 mt-2 w-[60vw] text-sm shadow">
+                                        {{ "GIVEN-NAME-DESCRIPTION" | translate }}
+                                    </div>
+                                </div>
+                                <hr class="border-t border-gray-300 my-4" />
+                                <label class="flex items-center justify-between w-full">
+                                    <span class="text-lg font-medium mr-4 w-40 text-left" [class.required]="true" [class.text-right]="isRtl">{{ "FAMILY-NAME" | translate }}</span>
+                                    <div class="flex items-center space-x-2">
+                                        <input type="text" class="bg-gray-100 shadow shadow-sm rounded-lg px-3 py-2 w-[24vw]" />
+                                        <span 
+                                            class="bg-white border border-5 text-[#C8DDF6] rounded-full font-bold justify-center w-9 h-9 text-lg cursor-pointer" 
+                                            title="Info"
+                                            (click)="showFamilyInfo = !showFamilyInfo"
+                                        >?</span>
+                                    </div>
+                                </label>
+                                <div *ngIf="showFamilyInfo" class="w-full flex justify-end text-left">
+                                    <div class="bg-[#E9F7FF] text-gray-600 rounded px-4 py-2 mt-2 w-[60vw] text-sm shadow">
+                                        {{ "FAMILY-NAME-DESCRIPTION" | translate }}
+                                    </div>
+                                </div>
+                                <hr class="border-t border-gray-300 my-4" />
+                                <label class="flex items-center justify-between w-full">
+                                    <span class="text-lg font-medium mr-4 text-left" [class.required]="true">{{ "SEX" | translate }}</span>
+                                    <div class="flex items-center space-x-6">
+                                        <label class="flex items-center justify-between w-full">
+                                            <div class="flex items-center space-x-6 w-[26.9vw]">
+                                                <label class="flex items-center space-x-2 cursor-pointer">
+                                                    <input type="radio" name="groupType" value="male" class="accent-[#0767a1] w-5 h-5" />
+                                                    <span class="text-base">{{ "MALE" | translate }}</span>
+                                                </label>
+                                                <label class="flex items-center space-x-2 cursor-pointer">
+                                                    <input type="radio" name="groupType" value="female" class="accent-[#0767a1] w-5 h-5" />
+                                                    <span class="text-base">{{ "FEMALE" | translate }}</span>
+                                                </label>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </label>
+                                <hr class="border-t border-gray-300 my-4" />
+                                <label class="flex items-center justify-between w-full">
+                                <span class="text-lg font-medium mr-4 text-left" [class.required]="true">{{ "DATE-OF-BIRTH" | translate }}</span>
+                                <div class="flex items-center space-x-6 w-[26.9vw]">
+                                    <input
+                                    type="date"
+                                    class="bg-gray-100 shadow rounded-lg px-3 py-2"
+                                    />
+                                </div>
+                                </label>
+                                <hr class="border-t border-gray-300 my-4" />
+                                <label class="flex items-center justify-between w-full">
+                                    <span class="text-lg font-medium mr-4 text-left" [class.required]="true">{{ "IDENTITY" | translate }}</span>
+                                    <div class="flex items-center space-x-2">
+                                        <ng-select [items]="typeDocument"
+                                        bindLabel="label"
+                                        bindValue="value"
+                                        [placeholder]="'NO-OPTION-SELECTED' | translate"
+                                        class="w-[24vw] bg-gray-100 shadow shadow-sm rounded-lg"
+                                        [dropdownPosition]="'top'"
+                                        >
+                                        </ng-select>
+                                        <span 
+                                            class="bg-white border border-5 text-[#C8DDF6] rounded-full font-bold justify-center w-9 h-9 text-lg cursor-pointer" 
+                                            title="Info"
+                                            (click)="showDocumentInfo = !showDocumentInfo"
+                                        >?</span>
+                                    </div>
+                                </label>
+                                <div *ngIf="showDocumentInfo" class="w-full flex justify-end text-left">
+                                    <div class="bg-[#E9F7FF] text-gray-600 rounded px-4 py-2 mt-2 w-[60vw] text-sm shadow">
+                                       {{ "IDENTITY-DESCRIPTION" | translate }}
+                                    </div>
+                                </div>
+                                <hr class="border-t border-gray-300 my-4" />
+                                <label class="flex items-center justify-between w-full">
+                                    <span class="text-lg font-medium mr-4 text-left" [class.required]="true">{{ "IDENTITY-NUMBER" | translate }}</span>
+                                    <div class="flex items-center space-x-2">
+                                        <input type="text" class="bg-gray-100 shadow shadow-sm rounded-lg px-3 py-2 w-[24vw]" />
+                                        <span 
+                                            class="bg-white border border-5 text-[#C8DDF6] rounded-full font-bold justify-center w-9 h-9 text-lg cursor-pointer" 
+                                            title="Info"
+                                            (click)="showNumberDocumentInfo = !showNumberDocumentInfo"
+                                        >?</span>
+                                    </div>
+                                </label>
+                                <div *ngIf="showNumberDocumentInfo" class="w-full flex justify-end text-left">
+                                    <div class="bg-[#E9F7FF] text-gray-600 rounded px-4 py-2 mt-2 w-[60vw] text-sm shadow">
+                                        {{ "IDENTITY-NUMBER-DESCRIPTION" | translate }}
+                                    </div>
+                                </div>
+                                <hr class="border-t border-gray-300 my-4" />
+                                <label class="flex items-center justify-between w-full">
+                                    <span class="text-lg font-medium mr-4 text-left" [class.required]="true">{{ "POSTAL-ADDRESS" | translate }}</span>
+                                    <div class="flex items-center space-x-2">
+                                        <textarea 
+                                            class="bg-gray-100 shadow shadow-sm rounded-lg px-3 py-2 w-[24vw] resize-y min-h-[40px] max-h-[300px]" 
+                                            rows="2">
+                                        </textarea>
+                                        <span 
+                                            class="bg-white border border-5 text-[#C8DDF6] rounded-full font-bold justify-center w-9 h-9 text-lg cursor-pointer" 
+                                            title="Info"
+                                            (click)="showAddressInfo = !showAddressInfo"
+                                        >?</span>
+                                    </div>
+                                </label>
+                                <div *ngIf="showAddressInfo" class="w-full flex justify-end text-left">
+                                    <div class="bg-[#E9F7FF] text-gray-600 rounded px-4 py-2 mt-2 w-[60vw] text-sm shadow">
+                                        {{ "POSTAL-ADDRESS-DESCRIPTION" | translate }}
+                                     </div>
+                                </div>
+                                <hr class="border-t border-gray-300 my-4" />
+                                <label class="flex items-center justify-between w-full">
+                                    <span class="text-lg font-medium mr-4 text-left" [class.required]="true" [class.text-right]="isRtl">{{ "TOWN" | translate }}</span>
+                                    <div class="flex items-center space-x-2">
+                                        <input type="text" class="bg-gray-100 shadow shadow-sm rounded-lg px-3 py-2 w-[24vw]" />
+                                        <span 
+                                            class="bg-white border border-5 text-[#C8DDF6] rounded-full font-bold justify-center w-9 h-9 text-lg cursor-pointer" 
+                                            title="Info"
+                                            (click)="showTownInfo = !showTownInfo"
+                                        >?</span>
+                                    </div>
+                                </label>
+                                <div *ngIf="showTownInfo" class="w-full flex justify-end text-left">
+                                    <div class="bg-[#E9F7FF] text-gray-600 rounded px-4 py-2 mt-2 w-[60vw] text-sm shadow">
+                                        {{ "TOWN-DESCRIPTION" | translate }}
+                                     </div>
+                                </div>
+                                <hr class="border-t border-gray-300 my-4" />
+                                <label class="flex items-center justify-between w-full">
+                                        <span class="text-lg font-medium mr-4 w-40 text-left" [class.required]="true" [class.text-right]="isRtl">{{ "COUNTRY" | translate }}</span>
+                                        <div class="flex items-center space-x-2">
+                                            <ng-select [items]="countries"
+                                                bindLabel="name"
+                                                bindValue="id"
+                                                [placeholder]="'NO-OPTION-SELECTED' | translate"
+                                                class="w-[24vw] bg-gray-100 shadow shadow-sm rounded-lg"
+                                                [dropdownPosition]="'top'"
+                                                >
+                                            </ng-select>
+                                            <span 
+                                                class="bg-white border border-5 text-[#C8DDF6] rounded-full font-bold justify-center w-9 h-9 text-lg cursor-pointer" 
+                                                title="Info"
+                                                (click)="showCountryInfo = !showCountryInfo"
+                                            >?</span>
+                                        </div>
+                                    </label>
+                                    <div *ngIf="showCountryInfo" class="w-full flex justify-end text-left">
+                                        <div class="bg-[#E9F7FF] text-gray-600 rounded px-4 py-2 mt-2 w-[60vw] text-sm shadow">
+                                            {{ "COUNTRY-DESCRIPTION" | translate }}
+                                        </div>
+                                    </div>
+                                <hr class="border-t border-gray-300 my-4" />
+                                <label class="flex items-center justify-between w-full">
+                                    <span class="text-lg font-medium mr-4 text-left">{{ "WORK-PHONE-NUMBER" | translate }}</span>
+                                    <div class="flex items-center text-center space-x-6 w-[26.9vw]">
+                                        <ng-select [items]="phonePrefix"
+                                            bindLabel="label"
+                                            bindValue="value"
+                                            [placeholder]="'NO-OPTION' | translate"
+                                            class="w-[8.5vw] shadow shadow-sm rounded-lg"
+                                            [dropdownPosition]="'top'">
+
+                                            <ng-template ng-label-tmp let-item="item">
+                                            {{ item?.value || 'No option' }}
+                                            </ng-template>
+                                        </ng-select>
+
+
+                                        <input type="text" class="bg-gray-100 shadow shadow-sm rounded-lg px-3 py-2 w-[14vw]"/>
+                                    </div>
+                                </label>
+                                <hr class="border-t border-gray-300 my-4" />
+                                <label class="flex items-center justify-between w-full">
+                                    <span class="text-lg font-medium mr-4 text-left">{{ "HOME-PHONE-NUMBER" | translate }}</span>
+                                    <div class="flex items-center text-center space-x-6 w-[26.9vw]">
+                                        <ng-select [items]="phonePrefix"
+                                            bindLabel="label"
+                                            bindValue="value"
+                                            [placeholder]="'NO-OPTION' | translate"
+                                            class="w-[8.5vw] shadow shadow-sm rounded-lg"
+                                            [dropdownPosition]="'top'">
+
+                                            <ng-template ng-label-tmp let-item="item">
+                                            {{ item?.value || 'No option' }}
+                                            </ng-template>
+                                        </ng-select>
+
+
+                                        <input type="text" class="bg-gray-100 shadow shadow-sm rounded-lg px-3 py-2 w-[14vw]"/>
+                                    </div>
+                                </label>
+                                <hr class="border-t border-gray-300 my-4" />
+                                <label class="flex items-center justify-between w-full">
+                                    <span class="text-lg font-medium mr-4 text-left" [class.required]="true">{{ "MOBILE-PHONE-NUMBER" | translate }}</span>
+                                    <div class="flex items-center text-center space-x-6 w-[26.9vw]">
+                                        <ng-select [items]="phonePrefix"
+                                            bindLabel="label"
+                                            bindValue="value"
+                                            [placeholder]="'NO-OPTION' | translate"
+                                            class="w-[8.5vw] shadow shadow-sm rounded-lg"
+                                            [dropdownPosition]="'top'">
+
+                                            <ng-template ng-label-tmp let-item="item">
+                                            {{ item?.value || 'No option' }}
+                                            </ng-template>
+                                        </ng-select>
+
+                                        <input type="text" class="bg-gray-100 shadow shadow-sm rounded-lg px-3 py-2 w-[14vw]"/>
+                                    </div>
+                                </label>
+                                <hr class="border-t border-gray-300 my-4" />
+                                <label class="flex items-center justify-between w-full">
+                                    <span class="text-lg font-medium mr-4 text-left">{{ "FAX" | translate }}</span>
+                                    <div class="flex items-center text-center space-x-6 w-[26.9vw]">
+                                        <ng-select [items]="phonePrefix"
+                                            bindLabel="label"
+                                            bindValue="value"
+                                            [placeholder]="'NO-OPTION' | translate"
+                                            class="w-[8.5vw] shadow shadow-sm rounded-lg"
+                                            [dropdownPosition]="'top'">
+
+                                            <ng-template ng-label-tmp let-item="item">
+                                            {{ item?.value || 'No option' }}
+                                            </ng-template>
+                                        </ng-select>
+
+
+                                                <input type="text" class="bg-gray-100 shadow shadow-sm rounded-lg px-3 py-2 w-[14vw]"/>
+                                            </div>
+                                    </label>
+                                        <hr class="border-t border-gray-300 my-4" />
+                                    <label class="flex items-center justify-between w-full">
+                                    <span class="text-lg font-medium mr-4 w-40 text-left" [class.required]="true">{{ "EMAIL" | translate }}</span>
+                                    <div class="flex items-center space-x-2">
+                                        <input type="text" class="bg-gray-100 shadow shadow-sm rounded-lg px-3 py-2 w-[24vw]" />
+                                        <span 
+                                            class="bg-white border border-5 text-[#C8DDF6] rounded-full font-bold justify-center w-9 h-9 text-lg cursor-pointer" 
+                                            title="Info"
+                                            (click)="showEmailInfo = !showEmailInfo"
+                                        >?</span>
+                                    </div>
+                                </label>
+                                <div *ngIf="showEmailInfo" class="w-full flex justify-end text-left">
+                                    <div class="bg-[#E9F7FF] text-gray-600 rounded px-4 py-2 mt-2 w-[60vw] text-sm shadow">
+                                        {{ "TOWN" | translate }}
+                                    </div>
+                                </div>
+                                <hr class="border-t border-gray-300 my-4" />
+                                <label class="flex items-center justify-between w-full">
+                                    <span class="text-lg font-medium mr-4 w-45 text-left" [class.required]="true">{{ "REPEAT-EMAIL" | translate }}</span>
+                                    <div class="flex items-center space-x-2">
+                                        <input type="text" class="bg-gray-100 shadow shadow-sm rounded-lg px-3 py-2 w-[24vw]" />
+                                        <span 
+                                            class="bg-white border border-5 text-[#C8DDF6] rounded-full font-bold justify-center w-9 h-9 text-lg cursor-pointer" 
+                                            title="Info"
+                                            (click)="showReEmailTwoInfo = !showReEmailTwoInfo"
+                                        >?</span>
+                                    </div>
+                                </label>
+                                <div *ngIf="showReEmailTwoInfo" class="w-full flex justify-end text-left">
+                                    <div class="bg-[#E9F7FF] text-gray-600 rounded px-4 py-2 mt-2 w-[60vw] text-sm shadow">
+                                        {{ "REPEAT-EMAIL-DESCRIPTION" | translate }}
+                                    </div>
+                                </div>
+                                <hr class="border-t border-gray-300 my-4" />
+                                <label class="flex items-center justify-between w-full">
+                                    <span class="text-lg font-medium mr-4 w-90 text-left" [class.required]="true" [class.text-right]="isRtl">{{ "LANGUAGE" | translate }}</span>
+                                    <div class="flex items-center space-x-2">
+                                        <ng-select [items]="languages"
+                                                bindLabel="label"
+                                                bindValue="value"
+                                                [placeholder]="'NO-OPTION-SELECTED' | translate"
+                                                class="w-[24vw] bg-gray-100 shadow shadow-sm rounded-lg"
+                                                [dropdownPosition]="'top'"
+                                                >
+                                        </ng-select>
+                                        <span 
+                                            class="bg-white border border-5 text-[#C8DDF6] rounded-full font-bold justify-center w-9 h-9 text-lg cursor-pointer" 
+                                            title="Info"
+                                            (click)="showLanguageInfo = !showLanguageInfo"
+                                        >?</span>
+                                    </div>
+                                </label>
+                                <div *ngIf="showLanguageInfo" class="w-full flex justify-end text-left">
+                                    <div class="bg-[#E9F7FF] text-gray-600 rounded px-4 py-2 mt-2 w-[60vw] text-sm shadow">
+                                        {{ "LANGUAGE-DESCRIPTION" | translate }}
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </form>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                <!-- Step 3 Form -->
+                <form *ngIf="activeStep === 3" class="w-full max-w-4xl py-5">
+                                    <div class="bg-[#00c0ef] w-[76.4vw] flex flex-col justify-center items-center pl-[7px]">
+                    <div class="bg-white w-[75.9vw] flex flex-col justify-center items-center">
+                        <form class="w-full max-w-4xl py-5">
+                            <div class="flex flex-col space-y-4">
+                                <label class="flex items-center justify-between w-full">
+                                    <span class="text-lg font-medium mr-5 text-left">{{ "FORM-OF-ADDRESS" | translate }}</span>
+                                    <div class="flex items-center space-x-2 pr-11" [class.pl-11]="isRtl">
+                                        <ng-select [items]="formOfAddress"
+                                        bindLabel="label"
+                                        bindValue="value"
+                                        [placeholder]="'NO-OPTION-SELECTED' | translate"
+                                        class="w-[24vw] bg-gray-100 shadow shadow-sm rounded-lg"
+                                        [dropdownPosition]="'top'"
+                                        >
+                                        </ng-select>
+                                    </div>
+                                </label>
+                                <hr class="border-t border-gray-300 my-4" />
+                                <label class="flex items-center justify-between w-full">
+                                    <span class="text-lg font-medium mr-4 w-40 text-left" [class.required]="true" [class.text-right]="isRtl">{{ "GIVEN-NAME" | translate }}</span>
+                                    <div class="flex items-center space-x-2">
+                                        <input type="text" class="bg-gray-100 shadow shadow-sm rounded-lg px-3 py-2 w-[24vw]" />
+                                        <span 
+                                            class="bg-white border-5 text-[#C8DDF6] rounded-full font-bold justify-center w-9 h-9 text-lg cursor-pointer" 
+                                            title="Info"
+                                            (click)="showNameTwoInfo = !showNameTwoInfo"
+                                        >?</span>
+                                    </div>
+                                </label>
+                                <div *ngIf="showNameTwoInfo" class="w-full flex justify-end text-left">
+                                    <div class="bg-[#E9F7FF] text-gray-600 rounded px-4 py-2 mt-2 w-[60vw] text-sm shadow">
+                                        {{ "GIVEN-NAME-DESCRIPTION" | translate }}
+                                    </div>
+                                </div>
+                                <hr class="border-t border-gray-300 my-4" />
+                                <label class="flex items-center justify-between w-full">
+                                    <span class="text-lg font-medium mr-4 w-40 text-left" [class.required]="true" [class.text-right]="isRtl">{{ "FAMILY-NAME" | translate }}</span>
+                                    <div class="flex items-center space-x-2">
+                                        <input type="text" class="bg-gray-100 shadow shadow-sm rounded-lg px-3 py-2 w-[24vw]" />
+                                        <span 
+                                            class="bg-white border border-5 text-[#C8DDF6] rounded-full font-bold justify-center w-9 h-9 text-lg cursor-pointer" 
+                                            title="Info"
+                                            (click)="showFamilyTwoInfo = !showFamilyTwoInfo"
+                                        >?</span>
+                                    </div>
+                                </label>
+                                <div *ngIf="showFamilyTwoInfo" class="w-full flex justify-end text-left">
+                                    <div class="bg-[#E9F7FF] text-gray-600 rounded px-4 py-2 mt-2 w-[60vw] text-sm shadow">
+                                        {{ "FAMILY-NAME" | translate }}
+                                    </div>
+                                </div>
+                                <hr class="border-t border-gray-300 my-4" />
+                                <label class="flex items-center justify-between w-full">
+                                    <span class="text-lg font-medium mr-4 text-left" [class.required]="true">{{ "SEX" | translate }}</span>
+                                    <div class="flex items-center space-x-6">
+                                        <label class="flex items-center justify-between w-full">
+                                            <div class="flex items-center space-x-6 w-[26.9vw]">
+                                                <label class="flex items-center space-x-2 cursor-pointer">
+                                                    <input type="radio" name="groupType" value="male" class="accent-[#0767a1] w-5 h-5" />
+                                                    <span class="text-base">{{ "MALE" | translate }}</span>
+                                                </label>
+                                                <label class="flex items-center space-x-2 cursor-pointer">
+                                                    <input type="radio" name="groupType" value="female" class="accent-[#0767a1] w-5 h-5" />
+                                                    <span class="text-base">{{ "FEMALE" | translate }}</span>
+                                                </label>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </label>
+                                <hr class="border-t border-gray-300 my-4" />
+                                <label class="flex items-center justify-between w-full">
+                                <span class="text-lg font-medium mr-4 text-left" [class.required]="true">{{ "DATE-OF-BIRTH" | translate }}</span>
+                                <div class="flex items-center space-x-6 w-[26.9vw]">
+                                    <input
+                                    type="date"
+                                    class="bg-gray-100 shadow rounded-lg px-3 py-2"
+                                    />
+                                </div>
+                                </label>
+                                <hr class="border-t border-gray-300 my-4" />
+                                <label class="flex items-center justify-between w-full">
+                                    <span class="text-lg font-medium mr-4 text-left" [class.required]="true">{{ "IDENTITY" | translate }}</span>
+                                    <div class="flex items-center space-x-2">
+                                        <ng-select [items]="typeDocument"
+                                        bindLabel="label"
+                                        bindValue="value"
+                                        [placeholder]="'NO-OPTION-SELECTED' | translate"
+                                        class="w-[24vw] bg-gray-100 shadow shadow-sm rounded-lg"
+                                        [dropdownPosition]="'top'"
+                                        >
+                                        </ng-select>
+                                        <span 
+                                            class="bg-white border border-5 text-[#C8DDF6] rounded-full font-bold justify-center w-9 h-9 text-lg cursor-pointer" 
+                                            title="Info"
+                                            (click)="showDocumentTwoInfo = !showDocumentTwoInfo"
+                                        >?</span>
+                                    </div>
+                                </label>
+                                <div *ngIf="showDocumentTwoInfo" class="w-full flex justify-end text-left">
+                                    <div class="bg-[#E9F7FF] text-gray-600 rounded px-4 py-2 mt-2 w-[60vw] text-sm shadow">
+                                       {{ "IDENTITY-DESCRIPTION" | translate }}
+                                    </div>
+                                </div>
+                                <hr class="border-t border-gray-300 my-4" />
+                                <label class="flex items-center justify-between w-full">
+                                    <span class="text-lg font-medium mr-4 text-left" [class.required]="true">{{ "IDENTITY-NUMBER" | translate }}</span>
+                                    <div class="flex items-center space-x-2">
+                                        <input type="text" class="bg-gray-100 shadow shadow-sm rounded-lg px-3 py-2 w-[24vw]" />
+                                        <span 
+                                            class="bg-white border border-5 text-[#C8DDF6] rounded-full font-bold justify-center w-9 h-9 text-lg cursor-pointer" 
+                                            title="Info"
+                                            (click)="showNumberDocumentTwoInfo = !showNumberDocumentTwoInfo"
+                                        >?</span>
+                                    </div>
+                                </label>
+                                <div *ngIf="showNumberDocumentTwoInfo" class="w-full flex justify-end text-left">
+                                    <div class="bg-[#E9F7FF] text-gray-600 rounded px-4 py-2 mt-2 w-[60vw] text-sm shadow">
+                                        {{ "IDENTITY-NUMBER-DESCRIPTION" | translate }}
+                                    </div>
+                                </div>
+                                <hr class="border-t border-gray-300 my-4" />
+                                <label class="flex items-center justify-between w-full">
+                                    <span class="text-lg font-medium mr-4 text-left" [class.required]="true">{{ "POSTAL-ADDRESS" | translate }}</span>
+                                    <div class="flex items-center space-x-2">
+                                        <textarea 
+                                            class="bg-gray-100 shadow shadow-sm rounded-lg px-3 py-2 w-[24vw] resize-y min-h-[40px] max-h-[300px]" 
+                                            rows="2">
+                                        </textarea>
+                                        <span 
+                                            class="bg-white border border-5 text-[#C8DDF6] rounded-full font-bold justify-center w-9 h-9 text-lg cursor-pointer" 
+                                            title="Info"
+                                            (click)="showAddressTwoInfo = !showAddressTwoInfo"
+                                        >?</span>
+                                    </div>
+                                </label>
+                                <div *ngIf="showAddressTwoInfo" class="w-full flex justify-end text-left">
+                                    <div class="bg-[#E9F7FF] text-gray-600 rounded px-4 py-2 mt-2 w-[60vw] text-sm shadow">
+                                        {{ "POSTAL-ADDRESS-DESCRIPTION" | translate }}
+                                     </div>
+                                </div>
+                                <hr class="border-t border-gray-300 my-4" />
+                                <label class="flex items-center justify-between w-full">
+                                    <span class="text-lg font-medium mr-4 text-left" [class.required]="true">{{ "TOWN" | translate }}</span>
+                                    <div class="flex items-center space-x-2">
+                                        <input type="text" class="bg-gray-100 shadow shadow-sm rounded-lg px-3 py-2 w-[24vw]" />
+                                        <span 
+                                            class="bg-white border border-5 text-[#C8DDF6] rounded-full font-bold justify-center w-9 h-9 text-lg cursor-pointer" 
+                                            title="Info"
+                                            (click)="showTownTwoInfo = !showTownTwoInfo"
+                                        >?</span>
+                                    </div>
+                                </label>
+                                <div *ngIf="showTownTwoInfo" class="w-full flex justify-end text-left">
+                                    <div class="bg-[#E9F7FF] text-gray-600 rounded px-4 py-2 mt-2 w-[60vw] text-sm shadow">
+                                        {{ "TOWN-DESCRIPTION" | translate }}
+                                     </div>
+                                </div>
+                                <hr class="border-t border-gray-300 my-4" />
+                                <label class="flex items-center justify-between w-full">
+                                        <span class="text-lg font-medium mr-4 w-40 text-left" [class.required]="true" [class.text-right]="isRtl">{{ "COUNTRY" | translate }}</span>
+                                        <div class="flex items-center space-x-2">
+                                            <ng-select [items]="countries"
+                                                bindLabel="name"
+                                                bindValue="id"
+                                                [placeholder]="'NO-OPTION-SELECTED' | translate"
+                                                class="w-[24vw] bg-gray-100 shadow shadow-sm rounded-lg"
+                                                [dropdownPosition]="'top'"
+                                                >
+                                            </ng-select>
+                                            <span 
+                                                class="bg-white border border-5 text-[#C8DDF6] rounded-full font-bold justify-center w-9 h-9 text-lg cursor-pointer" 
+                                                title="Info"
+                                                (click)="showCountryTwoInfo = !showCountryTwoInfo"
+                                            >?</span>
+                                        </div>
+                                    </label>
+                                    <div *ngIf="showCountryTwoInfo" class="w-full flex justify-end text-left">
+                                        <div class="bg-[#E9F7FF] text-gray-600 rounded px-4 py-2 mt-2 w-[60vw] text-sm shadow">
+                                            {{ "COUNTRY-DESCRIPTION" | translate }}
+                                        </div>
+                                    </div>
+                                <hr class="border-t border-gray-300 my-4" />
+                                <label class="flex items-center justify-between w-full">
+                                    <span class="text-lg font-medium mr-4 text-left">{{ "WORK-PHONE-NUMBER" | translate }}</span>
+                                    <div class="flex items-center text-center space-x-6 w-[26.9vw]">
+                                        <ng-select [items]="phonePrefix"
+                                            bindLabel="label"
+                                            bindValue="value"
+                                            [placeholder]="'NO-OPTION' | translate"
+                                            class="w-[8.5vw] shadow shadow-sm rounded-lg"
+                                            [dropdownPosition]="'top'">
+
+                                            <ng-template ng-label-tmp let-item="item">
+                                            {{ item?.value || 'No option' }}
+                                            </ng-template>
+                                        </ng-select>
+
+
+                                        <input type="text" class="bg-gray-100 shadow shadow-sm rounded-lg px-3 py-2 w-[14vw]"/>
+                                    </div>
+                                </label>
+                                <hr class="border-t border-gray-300 my-4" />
+                                <label class="flex items-center justify-between w-full">
+                                    <span class="text-lg font-medium mr-4 text-left">{{ "HOME-PHONE-NUMBER" | translate }}</span>
+                                    <div class="flex items-center text-center space-x-6 w-[26.9vw]">
+                                        <ng-select [items]="phonePrefix"
+                                            bindLabel="label"
+                                            bindValue="value"
+                                            [placeholder]="'NO-OPTION' | translate"
+                                            class="w-[8.5vw] shadow shadow-sm rounded-lg"
+                                            [dropdownPosition]="'top'">
+
+                                            <ng-template ng-label-tmp let-item="item">
+                                            {{ item?.value || 'No option' }}
+                                            </ng-template>
+                                        </ng-select>
+
+
+                                        <input type="text" class="bg-gray-100 shadow shadow-sm rounded-lg px-3 py-2 w-[14vw]"/>
+                                    </div>
+                                </label>
+                                <hr class="border-t border-gray-300 my-4" />
+                                <label class="flex items-center justify-between w-full">
+                                    <span class="text-lg font-medium mr-4 text-left" [class.required]="true">{{ "MOBILE-PHONE-NUMBER" | translate }}</span>
+                                    <div class="flex items-center text-center space-x-6 w-[26.9vw]">
+                                        <ng-select [items]="phonePrefix"
+                                            bindLabel="label"
+                                            bindValue="value"
+                                            [placeholder]="'NO-OPTION' | translate"
+                                            class="w-[8.5vw] shadow shadow-sm rounded-lg"
+                                            [dropdownPosition]="'top'">
+
+                                            <ng-template ng-label-tmp let-item="item">
+                                            {{ item?.value || 'No option' }}
+                                            </ng-template>
+                                        </ng-select>
+
+                                        <input type="text" class="bg-gray-100 shadow shadow-sm rounded-lg px-3 py-2 w-[14vw]"/>
+                                    </div>
+                                </label>
+                                <hr class="border-t border-gray-300 my-4" />
+                                <label class="flex items-center justify-between w-full">
+                                    <span class="text-lg font-medium mr-4 text-left">{{ "FAX" | translate }}</span>
+                                    <div class="flex items-center text-center space-x-6 w-[26.9vw]">
+                                        <ng-select [items]="phonePrefix"
+                                            bindLabel="label"
+                                            bindValue="value"
+                                            [placeholder]="'NO-OPTION' | translate"
+                                            class="w-[8.5vw] shadow shadow-sm rounded-lg"
+                                            [dropdownPosition]="'top'">
+
+                                            <ng-template ng-label-tmp let-item="item">
+                                            {{ item?.value || 'No option' }}
+                                            </ng-template>
+                                        </ng-select>
+
+
+                                                <input type="text" class="bg-gray-100 shadow shadow-sm rounded-lg px-3 py-2 w-[14vw]"/>
+                                            </div>
+                                    </label>
+                                        <hr class="border-t border-gray-300 my-4" />
+                                    <label class="flex items-center justify-between w-full">
+                                    <span class="text-lg font-medium mr-4 w-40 text-left" [class.required]="true" [class.text-right]="isRtl">{{ "EMAIL" | translate }}</span>
+                                    <div class="flex items-center space-x-2">
+                                        <input type="text" class="bg-gray-100 shadow shadow-sm rounded-lg px-3 py-2 w-[24vw]" />
+                                        <span 
+                                            class="bg-white border border-5 text-[#C8DDF6] rounded-full font-bold justify-center w-9 h-9 text-lg cursor-pointer" 
+                                            title="Info"
+                                            (click)="showEmailTwoInfo = !showEmailTwoInfo"
+                                        >?</span>
+                                    </div>
+                                </label>
+                                <div *ngIf="showEmailTwoInfo" class="w-full flex justify-end text-left">
+                                    <div class="bg-[#E9F7FF] text-gray-600 rounded px-4 py-2 mt-2 w-[60vw] text-sm shadow">
+                                        {{ "TOWN" | translate }}
+                                    </div>
+                                </div>
+                                <hr class="border-t border-gray-300 my-4" />
+                                <label class="flex items-center justify-between w-full">
+                                    <span class="text-lg font-medium mr-4 w-45 text-left" [class.required]="true" [class.text-right]="isRtl">{{ "REPEAT-EMAIL" | translate }}</span>
+                                    <div class="flex items-center space-x-2">
+                                        <input type="text" class="bg-gray-100 shadow shadow-sm rounded-lg px-3 py-2 w-[24vw]" />
+                                        <span 
+                                            class="bg-white border border-5 text-[#C8DDF6] rounded-full font-bold justify-center w-9 h-9 text-lg cursor-pointer" 
+                                            title="Info"
+                                            (click)="showReEmailTwoInfo = !showReEmailTwoInfo"
+                                        >?</span>
+                                    </div>
+                                </label>
+                                <div *ngIf="showReEmailTwoInfo" class="w-full flex justify-end text-left">
+                                    <div class="bg-[#E9F7FF] text-gray-600 rounded px-4 py-2 mt-2 w-[60vw] text-sm shadow">
+                                        {{ "REPEAT-EMAIL-DESCRIPTION" | translate }}
+                                    </div>
+                                </div>
+                                <hr class="border-t border-gray-300 my-4" />
+                                <label class="flex items-center justify-between w-full">
+                                    <span class="text-lg font-medium mr-4 w-90 text-left" [class.required]="true" [class.text-right]="isRtl">{{ "LANGUAGE" | translate }}</span>
+                                    <div class="flex items-center space-x-2">
+                                        <ng-select [items]="languages"
+                                                bindLabel="label"
+                                                bindValue="value"
+                                                [placeholder]="'NO-OPTION-SELECTED' | translate"
+                                                class="w-[24vw] bg-gray-100 shadow shadow-sm rounded-lg"
+                                                [dropdownPosition]="'top'"
+                                                >
+                                        </ng-select>
+                                        <span 
+                                            class="bg-white border border-5 text-[#C8DDF6] rounded-full font-bold justify-center w-9 h-9 text-lg cursor-pointer" 
+                                            title="Info"
+                                            (click)="showLanguageTwoInfo = !showLanguageTwoInfo"
+                                        >?</span>
+                                    </div>
+                                </label>
+                                <div *ngIf="showLanguageTwoInfo" class="w-full flex justify-end text-left">
+                                    <div class="bg-[#E9F7FF] text-gray-600 rounded px-4 py-2 mt-2 w-[60vw] text-sm shadow">
+                                        {{ "LANGUAGE-DESCRIPTION" | translate }}
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+             </form>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+
+                <!-- Step 4 Form -->
+                <form *ngIf="activeStep === 4" class="w-full max-w-4xl py-5">
+                    <div class="bg-[#00c0ef] w-[76.4vw] flex flex-col justify-center items-center pl-[7px]">
+                        <div class="bg-white w-[75.9vw] flex flex-col justify-center items-center">
+                            <form class="w-full max-w-4xl py-5">
+                                <div class="flex flex-col space-y-4">
+                                    <label class="flex items-center justify-between w-full">
+                                        <div class="flex flex-col">
+                                            <span class="text-lg font-medium mr-4 w-80 text-left" [class.text-right]="isRtl">{{ "INFO-FIRST" | translate }}</span>
+                                            <span class="text-sm font-small mr-4 w-80 text-left" [class.text-right]="isRtl">{{ "INFO-NB" | translate }}</span>
+                                            <a href="https://vistos.mne.gov.pt/en/short-stay-visas-schengen/general-information/who-needs-a-visa#list-of-nationalities-who-must-be-in-possession-of-a-visa" 
+                                                target="_blank" 
+                                                rel="noopener noreferrer"
+                                                class="text-sm font-sm mr-4 w-80 text-left text-[#008ECB] underline" [class.text-right]="isRtl">
+                                                https://vistos.mne.gov.pt/en/short-stay-visas-schengen/general-information/who-needs-a-visa#list-of-nationalities-who-must-be-in-possession-of-a-visa
+                                            </a>
+                                        </div>
+                                        <div class="flex items-center space-x-2 justify-center w-[calc(100%-17rem)]"> 
+                                            <input type="text" [placeholder]="'PLACEHOLDER-NUMBER-OF-PARTICIPANTS' | translate" class="bg-gray-100 shadow shadow-sm rounded-lg px-3 py-2 w-[10vw] placeholder:text-[#B5BAC0]" />
+                                            <span 
+                                            class="bg-white border-5 text-[#C8DDF6] rounded-full font-bold justify-center w-9 h-9 text-lg cursor-pointer" 
+                                            title="Info"
+                                            (click)="showAdditionalNumberInfo = !showAdditionalNumberInfo"
+                                            >?</span>
+                                        </div>
+                                </label>
+                                <div *ngIf="showAdditionalNumberInfo" class="w-full flex justify-end text-left">
+                                    <div class="bg-[#E9F7FF] text-gray-600 rounded px-4 py-2 mt-2 w-[60vw] text-sm shadow">
+                                        {{ "INFO-FIRST-DESCRIPTION" | translate }}
+                                    </div>
+                                </div>
+                                    <hr class="border-t border-gray-300 my-4" />
+                                    <label class="flex items-center justify-between w-full">
+                                        <div class="flex flex-col">
+                                            <span class="text-lg font-medium mr-4 w-80 text-left" [class.text-right]="isRtl">{{ "INFO-SECOND" | translate}}</span>
+                                            <span class="text-sm font-small mr-4 w-80 text-left bg-blue-100 inline-block" [class.text-right]="isRtl">
+                                            {{ "INFO-SECOND-NB" | translate }} 
+                                            <a href="https://www.lisboa2023.org/pt/preparacao/dias-nas-dioceses" 
+                                                target="_blank" 
+                                                class="text-[#008ECB] underline">
+                                                https://www.lisboa2023.org/pt/preparacao/dias-nas-dioceses
+                                            </a>
+                                            </span>
+                                        </div>
+                                        <div class="flex space-x-6 items-center w-[28.5vw]">
+                                            <label class="flex items-center space-x-2 cursor-pointer">
+                                                <input type="radio" name="opzioni" value="1" class="form-radio w-5 h-5" />
+                                                <span>{{ "YES" | translate }}</span>
+                                            </label>
+                                            <label class="flex items-center space-x-2 cursor-pointer">
+                                                <input type="radio" name="opzioni" value="2" class="form-radio w-5 h-5" />
+                                                <span>{{ "NO" | translate }}</span>
+                                            </label>
+                                            <label class="flex items-center space-x-2 cursor-pointer">
+                                                <input type="radio" name="opzioni" value="3" class="form-radio w-5 h-5" />
+                                                <span>{{ "NOT-DECIDED" | translate }}</span>
+                                            </label>
+                                            <span 
+                                            class="bg-white border-5 text-[#C8DDF6] rounded-full font-bold justify-center w-9 h-9 text-lg cursor-pointer" 
+                                            title="Info"
+                                            (click)="showAdditionalParticipationInfo = !showAdditionalParticipationInfo"
+                                            >?</span>
+                                        </div>
+                                    </label>
+                                    <div *ngIf="showAdditionalParticipationInfo" class="w-full flex justify-end text-left">
+                                        <div class="bg-[#E9F7FF] text-gray-600 rounded px-4 py-2 mt-2 w-[60vw] text-sm shadow">
+                                            {{ "INFO-SECOND-DESCRIPTION" | translate }}
+                                        </div>
+                                    </div>
+                                        <hr class="border-t border-gray-300 my-4" />
+                                        <label class="flex items-center justify-between w-full">
+                                            <span class="text-lg font-medium mr-4 w-80 text-left" [class.required]="true" [class.text-right]="isRtl">{{ "INFO-AUTHORIZATION" | translate }}</span>
+                                            <div class="flex items-center space-x-2">
+                                                <div class="bg-gray-100 shadow shadow-sm rounded-lg px-3 py-2 w-[24vw] h-28 overflow-y-auto text-left text-sm">
+                                                    {{ "AUTHORIZATION-FORM" | translate }}
+                                                </div>
+                                                <span 
+                                                    class="bg-white border border-5 text-[#C8DDF6] rounded-full font-bold justify-center w-9 h-9 text-lg cursor-pointer" 
+                                                    title="Info"
+                                                    (click)="showAuthorizationInfo = !showAuthorizationInfo"
+                                                >?</span>
+                                            </div>
+                                        </label>
+                                        <div class="flex w-full mt-2">
+                                            <label class="flex items-center justify-between w-full">
+                                                <span class="text-lg font-medium mr-4 w-80 text-left"></span>
+                                                <div class="flex items-center space-x-2 pr-4">
+                                                    <input type="checkbox" class="form-checkbox h-5 w-5 text-[#0767a1]" />
+                                                    <span class="text-sm text-gray-700 w-[24vw] text-left">{{ "CONFIRMATION" | translate }}</span>
+                                                </div>
+                                            </label>
+                                        </div>
+                                        <div *ngIf="showAuthorizationInfo" class="w-full flex justify-end text-left">
+                                            <div class="bg-[#E9F7FF] text-gray-600 rounded px-4 py-2 mt-2 w-[60vw] text-sm shadow">
+                                                {{ "AUTHORIZATION-DESCRIPTION" | translate }}
+                                            </div>
+                                        </div>
+                                <hr class="border-t border-gray-300 my-4" />
+                            </div>
+                        </form>
+                    </div>
+                    </div>
+                </form>
+
+
+
+
+
+
+
+            </div>
+        </div>
+    </div>
+    <div class="flex justify-center text-center">
+        <div class="bg-gray-100 w-[76.4vw] h-[16.5vh] flex items-center justify-between rounded-b px-28">
+            <button (click)="goBack()" class="bg-[#798d8f] text-white rounded-lg px-4 py-2 text-[15px] hover:bg-[#667a7c] cursor-pointer before:content-['«']">&nbsp;{{ "BACK" | translate }}</button>
+            <button [disabled]="activeStep === 4" (click)="goForward()" class="bg-[#0767a1] text-white rounded-lg px-6 py-4 text-xl hover:bg-[#005183] cursor-pointer disabled:bg-[#56a0cd] disabled:text-gray-200 disabled:cursor-default after:content-['»']">{{ "CONTINUE" | translate }}&nbsp;</button>
+        </div>
+    </div>
+
+<router-outlet></router-outlet>
+

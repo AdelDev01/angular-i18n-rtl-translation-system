@@ -1,11 +1,13 @@
-<div class="min-h-screen bg-gray-200">
+<div class="min-h-screen bg-gray-200" [attr.dir]="isRtl ? 'rtl' : 'ltr'">
 
     <div class="flex justify-center items-start pt-3">
         <div class="bg-white w-[76.4vw] h-[21vh] shadow rounded justify-center flex flex-col relative">
-            <div class="absolute left-0 top-1/2 -translate-y-1/2 pl-[2vw]">
-                <img src="assets/gmgLogo_en.png" alt="Pilgrim" class="h-[70px] w-auto object-contain" />
+            <div class="absolute logo top-1/2 -translate-y-1/2 pl-[2vw]" [class.right-0]="isRtl" [class.pr-[2vw]]="isRtl">
+                <a routerLink="/home">
+                    <img src="assets/gmgLogo_en.png" alt="Pilgrim" class="h-[120px] w-auto object-contain cursor-pointer" />
+                </a>
             </div>
-            <span class="text-[45px] font-bold text-end pr-[4.2vw] text-[#0767a1]">Pilgrim registration</span>
+            <span [class.pl-[4vw]]="isRtl" class="text-[45px] font-bold text-end pr-[4.2vw] text-[#0767a1]">{{ "PILGRIM-REGISTRATION" | translate }}</span>
         </div>
     </div>
 
@@ -13,7 +15,7 @@
         <div class="bg-gray-100 w-[76.4vw] h-[16.5vh] justify-center flex flex-col rounded-t">
             <div class="flex items-center justify-center space-x-4">
                 <span class="text-3xl border-[6px] border-orange-500 bg-orange-500 text-white rounded-full w-11 h-11 flex items-center justify-center ring-4 ring-orange-300">1</span>
-                <span class="text-3xl text-[#0767a1]">Use this form to describe your GROUP</span>
+                <span class="text-3xl text-[#0767a1]">{{ "TITLE" | translate }}</span>
             </div>
         </div>
     </div>
@@ -21,23 +23,38 @@
         <div class="bg-[#00c0ef] w-[76.4vw] h-[35vh] flex flex-col justify-center items-center pl-[7px]">
             <div class="bg-white w-[75.9vw] h-[35vh] flex flex-col justify-center items-center">
             <div class="flex justify-between w-[47vw] mb-14">
-                
                 <div class="flex flex-col items-center">
-                    <input type="radio" id="leftOption" name="groupType" [(ngModel)]="selectedOption" value="single" class="peer hidden" />
-                    <label for="leftOption" class="flex items-center justify-center w-5.5 h-5.5 rounded-full border-1 border-gray-400 peer-checked:bg-[#0767a1] peer-checked:text-white text-[#0767a1] cursor-pointer transition">
+                    <input
+                        type="radio"
+                        id="leftOption"
+                        name="groupType"
+                        [(ngModel)]="selectedOption"
+                        value="single"
+                        class="form-radio w-6 h-6 cursor-pointer" />
+                    <label
+                        for="leftOption"
+                        class="mt-2 text-[25px] font-bold cursor-pointer select-none">
+                        {{ "SINGLE-GROUP" | translate }}
                     </label>
-                    <span class="mt-2 text-[25px] font-bold">Single group</span>
-                    <span class="mt-2 text-[15px] ">(from 1 to 150 pilgrims, without subgroups)</span>
+                    <span class="mt-1 text-[15px] select-none">{{ "SINGLE-GROUP-DESCRIPTION" | translate }}</span>
                 </div>
-        
-                <div class="flex flex-col items-center">
-                    <input type="radio" id="rightOption" name="groupType" [(ngModel)]="selectedOption" value="macro" class="peer hidden" />
-                    <label for="rightOption" class="flex items-center justify-center w-5.5 h-5.5 rounded-full border-1 border-gray-400 peer-checked:bg-[#0767a1] peer-checked:text-white text-[#0767a1] cursor-pointer transition">
-    
+
+                <div class="flex flex-col items-center ml-8">
+                    <input
+                        type="radio"
+                        id="rightOption"
+                        name="groupType"
+                        [(ngModel)]="selectedOption"
+                        value="macro"
+                        class="form-radio w-6 h-6 cursor-pointer" />
+                    <label
+                        for="rightOption"
+                        class="mt-2 text-[25px] font-bold cursor-pointer select-none">
+                        {{ "MACRO-GROUP" | translate }}
                     </label>
-                    <span class="mt-2 text-[25px] font-bold">Macrogroup with subgroups</span>
-                    <span class="mt-2 text-[15px]">(max 5,000 pilgrims in subgroups of max 150)</span>
-                    <span class="mt-2 text-[12px] px-[5px] text-white font-bold bg-[#E74C3C] rounded-sm">Available until 25/06/2025 00:00:00 Lisbon time</span>
+                    <span class="mt-1 text-[15px] select-none">{{ "MACRO-GROUP-DESCRIPTION" | translate }}</span>
+                    <span class="mt-2 text-[12px] px-[5px] text-white font-bold bg-[#E74C3C] rounded-sm">{{ "MACRO-GROUP-NB" | translate }}</span>
+                    
                 </div>
             </div>
             </div>
@@ -45,12 +62,13 @@
     </div>
     <div class="flex justify-center text-center">
         <div class="bg-gray-100 w-[76.4vw] h-[16.5vh] flex items-center justify-between rounded-b px-28">
-            <button class="bg-[#798d8f] text-white rounded-lg px-4 py-2 text-[15px] hover:bg-[#667a7c]"><< Go back</button>
+            <button [disabled]="true" class="cursor-pointer bg-[#798d8f] text-white rounded-lg px-4 py-2 text-[15px] hover:bg-[#667a7c] disabled:bg-[#798d8f] disabled:text-gray-200 disabled:cursor-default before:content-['«']"> {{"BACK" | translate}} </button>
+            
             <button 
-                class="cursor-pointer bg-[#0767a1] text-white rounded-lg px-6 py-4 text-xl hover:bg-[#005183] disabled:bg-[#56a0cd] disabled:text-gray-200 disabled:cursor-default" 
+                class="cursor-pointer bg-[#0767a1] text-white rounded-lg px-6 py-4 text-xl hover:bg-[#005183] disabled:bg-[#56a0cd] disabled:text-gray-200 disabled:cursor-default after:content-['»']" 
                 [disabled]="!selectedOption" 
                 (click)="goToSelected()">
-                Continue >>
+                {{"CONTINUE" | translate}}
             </button>
         </div>
     </div>

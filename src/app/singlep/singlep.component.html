@@ -1,8 +1,13 @@
-<div class="min-h-screen bg-gray-200">
+<div class="min-h-screen bg-gray-200" [attr.dir]="isRtl ? 'rtl' : 'ltr'">
 
     <div class="flex justify-center items-start pt-3">
-        <div class="bg-white w-[76.4vw] h-[21vh] shadow rounded justify-center flex flex-col">
-            <span class="text-[45px] font-bold text-end pr-[4.2vw] text-[#0767a1]">Pilgrim registration</span>
+        <div class="bg-white w-[76.4vw] h-[21vh] shadow rounded justify-center flex flex-col relative">
+            <div class="absolute logo top-1/2 -translate-y-1/2 pl-[2vw]" [class.right-0]="isRtl" [class.pr-[2vw]]="isRtl">
+                <a routerLink="/home">
+                    <img src="assets/gmgLogo_en.png" alt="Pilgrim" class="h-[120px] w-auto object-contain cursor-pointer" />
+                </a>
+            </div>
+            <span [class.pl-[4vw]]="isRtl" class="text-[45px] font-bold text-end pr-[4.2vw] text-[#0767a1]">{{ "PILGRIM-REGISTRATION" | translate }}</span>
         </div>
     </div>
 
@@ -10,7 +15,7 @@
         <div class="bg-gray-100 w-[76.4vw] h-[16.5vh] justify-center flex flex-col rounded-t">
             <div class="flex items-center justify-center space-x-4">
                 <span class="text-3xl border-[6px] border-orange-500 bg-orange-500 text-white rounded-full w-11 h-11 flex items-center justify-center ring-4 ring-orange-300">1</span>
-                <span class="text-3xl text-[#0767a1]">Use this form to describe your GROUP</span>
+                <span class="text-3xl text-[#0767a1]">{{ "TITLE" | translate }}</span>
             </div>
         </div>
     </div>
@@ -20,7 +25,7 @@
                 <form class="w-full max-w-4xl py-5">
                     <div class="flex flex-col space-y-4">
                         <label class="flex items-center justify-between w-full">
-                            <span class="text-lg font-medium mr-5 w-40 text-left">Group name</span>
+                            <span class="text-lg font-medium mr-5 w-80 text-left" [class.required]="true" [class.text-right]="isRtl">{{ "GROUP-NAME" | translate }}</span>
                             <div class="flex items-center space-x-2">
                                 <input type="text" class="bg-gray-100 shadow shadow-sm rounded-lg px-3 py-2 w-[24vw]" />
                                 <span 
@@ -32,14 +37,14 @@
                         </label>
                         <div *ngIf="showGroupNameInfo" class="w-full flex justify-end text-left">
                             <div class="bg-[#E9F7FF] text-gray-600 rounded px-4 py-2 mt-2 w-[60vw] text-sm shadow">
-                                Choose a name that will help your group to be easily identified and that will show your relationship to other groups (for example: CCCB 1; Diocese of Durban; Franciscans India; MAGIS International)
+                                {{ "GROUP-NAME-DESCRIPTION" | translate }}
                             </div>
                         </div>
                         <hr class="border-t border-gray-300 my-4" />
                         <label class="flex items-center justify-between w-full">
-                            <span class="text-lg font-medium mr-4 w-40 text-left">Estimated number of participants</span>
+                            <span class="text-lg font-medium mr-4 w-60 text-left" [class.required]="true" [class.text-right]="isRtl">{{ "PARTICIPANTS" | translate }}</span>
                                 <div class="flex items-center space-x-2 justify-center w-[calc(100%-17rem)]"> 
-                                    <input type="text" placeholder="Number" class="bg-gray-100 shadow shadow-sm rounded-lg px-3 py-2 w-[10vw] placeholder:text-[#B5BAC0]" />
+                                    <input type="text" [placeholder]="'PLACEHOLDER-NUMBER-OF-PARTICIPANTS' | translate" class="bg-gray-100 shadow shadow-sm rounded-lg px-3 py-2 w-[10vw] placeholder:text-[#B5BAC0]" />
                                     <span 
                                     class="bg-white border-5 text-[#C8DDF6] rounded-full font-bold justify-center w-9 h-9 text-lg cursor-pointer" 
                                     title="Info"
@@ -49,12 +54,12 @@
                         </label>
                         <div *ngIf="showNumberInfo" class="w-full flex justify-end text-left">
                             <div class="bg-[#E9F7FF] text-gray-600 rounded px-4 py-2 mt-2 w-[60vw] text-sm shadow">
-                                Each group can include between 1 and 150 participants.
+                                {{ "DESCRIPTION-PARTICIPANTS" | translate }}
                             </div>
                         </div>
                         <hr class="border-t border-gray-300 my-4" />
                         <label class="flex items-center justify-between w-full">
-                            <span class="text-lg font-medium mr-4 w-40 text-left">Given name</span>
+                            <span class="text-lg font-medium mr-4 w-80 text-left" [class.required]="true" [class.text-right]="isRtl">{{ "GIVEN-NAME" | translate }}</span>
                             <div class="flex items-center space-x-2">
                                 <input type="text" class="bg-gray-100 shadow shadow-sm rounded-lg px-3 py-2 w-[24vw]" />
                                 <span 
@@ -66,12 +71,12 @@
                         </label>
                         <div *ngIf="showNameInfo" class="w-full flex justify-end text-left">
                             <div class="bg-[#E9F7FF] text-gray-600 rounded px-4 py-2 mt-2 w-[60vw] text-sm shadow">
-                                Please enter the name as it appears on the identity document.
+                                {{ "GIVEN-NAME-DESCRIPTION" | translate }}
                             </div>
                         </div>
                         <hr class="border-t border-gray-300 my-4" />
                         <label class="flex items-center justify-between w-full">
-                            <span class="text-lg font-medium mr-4 w-40 text-left">Family name</span>
+                            <span class="text-lg font-medium mr-4 w-80 text-left" [class.required]="true" [class.text-right]="isRtl">{{ "FAMILY-NAME" | translate }}</span>
                             <div class="flex items-center space-x-2">
                                 <input type="text" class="bg-gray-100 shadow shadow-sm rounded-lg px-3 py-2 w-[24vw]" />
                                 <span 
@@ -83,17 +88,17 @@
                         </label>
                         <div *ngIf="showFamilyInfo" class="w-full flex justify-end text-left">
                             <div class="bg-[#E9F7FF] text-gray-600 rounded px-4 py-2 mt-2 w-[60vw] text-sm shadow">
-                                Please enter the family name as it appears on the identity document.
+                                {{ "FAMILY-NAME-DESCRIPTION" | translate }}
                             </div>
                         </div>
                         <hr class="border-t border-gray-300 my-4" />
                         <label class="flex items-center justify-between w-full">
-                            <span class="text-lg font-medium mr-4 w-40 text-left">Country</span>
+                            <span class="text-lg font-medium mr-4 w-80 text-left" [class.required]="true" [class.text-right]="isRtl">{{ "COUNTRY" | translate }}</span>
                             <div class="flex items-center space-x-2">
                                 <ng-select [items]="countries"
                                         bindLabel="name"
                                         bindValue="id"
-                                        placeholder="No option selected"
+                                        [placeholder]="'NO-OPTION-SELECTED' | translate"
                                         class="w-[24vw] bg-gray-100 shadow shadow-sm rounded-lg"
                                         [dropdownPosition]="'top'"
                                         >
@@ -107,17 +112,17 @@
                         </label>
                         <div *ngIf="showCountryInfo" class="w-full flex justify-end text-left">
                             <div class="bg-[#E9F7FF] text-gray-600 rounded px-4 py-2 mt-2 w-[60vw] text-sm shadow">
-                                Select "International" only when this is a group with a substantial number of people coming from different countries (e.g. a movement, association or community)
+                                {{ "COUNTRY-DESCRIPTION" | translate }}
                             </div>
                         </div>
                         <hr class="border-t border-gray-300 my-4" />
                         <label class="flex items-center justify-between w-full">
-                            <span class="text-lg font-medium mr-4 w-40 text-left">Preferred language for communication</span>
+                            <span class="text-lg font-medium mr-4 w-90 text-left" [class.required]="true" [class.text-right]="isRtl">{{ "LANGUAGE" | translate }}</span>
                             <div class="flex items-center space-x-2">
                                 <ng-select [items]="languages"
                                         bindLabel="label"
                                         bindValue="value"
-                                        placeholder="No option selected"
+                                        [placeholder]="'NO-OPTION-SELECTED' | translate"
                                         class="w-[24vw] bg-gray-100 shadow shadow-sm rounded-lg"
                                         [dropdownPosition]="'top'"
                                         >
@@ -131,12 +136,12 @@
                         </label>
                         <div *ngIf="showLanguageInfo" class="w-full flex justify-end text-left">
                             <div class="bg-[#E9F7FF] text-gray-600 rounded px-4 py-2 mt-2 w-[60vw] text-sm shadow">
-                                All communications concerning the group will be sent in the selected language
+                                {{ "LANGUAGE-DESCRIPTION" | translate }}
                             </div>
                         </div>
                         <hr class="border-t border-gray-300 my-4" />
                         <label class="flex items-center justify-between w-full">
-                            <span class="text-lg font-medium mr-4 w-40 text-left">Email</span>
+                            <span class="text-lg font-medium mr-4 w-80 text-left" [class.required]="true" [class.text-right]="isRtl">{{ "EMAIL" | translate }}</span>
                             <div class="flex items-center space-x-2">
                                 <input type="text" class="bg-gray-100 shadow shadow-sm rounded-lg px-3 py-2 w-[24vw]" />
                                 <span 
@@ -148,12 +153,12 @@
                         </label>
                         <div *ngIf="showEmailInfo" class="w-full flex justify-end text-left">
                             <div class="bg-[#E9F7FF] text-gray-600 rounded px-4 py-2 mt-2 w-[60vw] text-sm shadow">
-                                We recommend that you enter an email address that you personally use frequently. The email address will be used both as a username for login and as the destination address for emails. It will be possible later to change the destination email address for communications but not the username for access.
+                                {{ "EMAIL-DESCRIPTION" | translate }}
                             </div>
                         </div>
                         <hr class="border-t border-gray-300 my-4" />
                         <label class="flex items-center justify-between w-full">
-                            <span class="text-lg font-medium mr-4 w-40 text-left">Repeat email</span>
+                            <span class="text-lg font-medium mr-4 w-80 text-left" [class.required]="true" [class.text-right]="isRtl">{{ "REPEAT-EMAIL" | translate }}</span>
                             <div class="flex items-center space-x-2">
                                 <input type="text" class="bg-gray-100 shadow shadow-sm rounded-lg px-3 py-2 w-[24vw]" />
                                 <span 
@@ -165,16 +170,15 @@
                         </label>
                         <div *ngIf="showReEmailInfo" class="w-full flex justify-end text-left">
                             <div class="bg-[#E9F7FF] text-gray-600 rounded px-4 py-2 mt-2 w-[60vw] text-sm shadow">
-                                We recommend that you enter an email address that you personally use frequently. The email address will be used both as a username for login and as the destination address for emails. It will be possible later to change the destination email address for communications but not the username for access.
+                                {{ "REPEAT-EMAIL-DESCRIPTION" | translate }}
                             </div>
                         </div>
                         <hr class="border-t border-gray-300 my-4" />
                         <label class="flex items-center justify-between w-full">
-                            <span class="text-lg font-medium mr-4 w-40 text-left">Authorisation for the processing of personal data</span>
+                            <span class="text-lg font-medium mr-4 w-80 text-left" [class.required]="true" [class.text-right]="isRtl">{{ "INFO-AUTHORIZATION" | translate }}</span>
                             <div class="flex items-center space-x-2">
                                 <div class="bg-gray-100 shadow shadow-sm rounded-lg px-3 py-2 w-[24vw] h-28 overflow-y-auto text-left text-sm">
-                                    As a Group Leader, by completing this form, I declare that I have read and understood the Privacy Statement applicable to me, thus enabling the Dicastery for Laity, Family and Life (00120 – Vatican City) and the WYD Foundation Lisbon 2023 (Mosteiro de S. Vicente de Fora, Campo de Santa Clara, 1100-472  Lisbon, Portugal) to process my personal data, as joint-controllers for the processing of personal data, with the conditions set out in the Privacy Statement, that is made available below. 
-                                    Furthermore, where applicable, I agree to gather the required consent and provide the necessary information relating to Articles 13 and 14 of the GDPR on behalf of the subjects whose data shall be gathered, in particular in relation to health and religious status.
+                                    {{ "AUTHORIZATION-FORM" | translate }}
                                 </div>
                                 <span 
                                     class="bg-white border border-5 text-[#C8DDF6] rounded-full font-bold justify-center w-9 h-9 text-lg cursor-pointer" 
@@ -183,19 +187,20 @@
                                 >?</span>
                             </div>
                         </label>
-                        <div *ngIf="showAuthorizationInfo" class="w-full flex justify-end text-left">
-                            <div class="bg-[#E9F7FF] text-gray-600 rounded px-4 py-2 mt-2 w-[60vw] text-sm shadow">
-                                To know the Privacy Statement, please read the document above.
-                            </div>
-                        </div>
+
                         <div class="flex w-full mt-2">
                             <label class="flex items-center justify-between w-full">
-                                <span class="text-lg font-medium mr-4 w-40 text-left"></span>
-                                <div class="flex items-center space-x-2">
+                                <span class="text-lg font-medium mr-4 w-80 text-left"></span>
+                                <div class="flex items-center space-x-2 pr-4">
                                     <input type="checkbox" class="form-checkbox h-5 w-5 text-[#0767a1]" />
-                                    <span class="text-sm text-gray-700 w-[24vw] text-left">I have read and I accept the Privacy Statement of the World Youth Day Lisbon 2023</span>
+                                    <span class="text-sm text-gray-700 w-[24vw] text-left">{{ "CONFIRMATION" | translate }}</span>
                                 </div>
                             </label>
+                        </div>
+                        <div *ngIf="showAuthorizationInfo" class="w-full flex justify-end text-left">
+                            <div class="bg-[#E9F7FF] text-gray-600 rounded px-4 py-2 mt-2 w-[60vw] text-sm shadow">
+                                {{ "AUTHORIZATION-DESCRIPTION" | translate }}
+                            </div>
                         </div>
                     </div>
                 </form>
@@ -204,8 +209,8 @@
     </div>
     <div class="flex justify-center text-center">
         <div class="bg-gray-100 w-[76.4vw] h-[16.5vh] flex items-center justify-between rounded-b px-28">
-            <button class="bg-[#798d8f] text-white rounded-lg px-4 py-2 text-[15px]"><< Go back</button>
-            <button class="bg-[#0767a1] text-white rounded-lg px-6 py-4 text-xl">Continue >></button>
+            <button routerLink="/home" class="bg-[#798d8f] text-white rounded-lg px-4 py-2 text-[15px] hover:bg-[#667a7c] cursor-pointer before:content-['«']">&nbsp;{{ "BACK" | translate }}</button>
+            <button [disabled]="true" class="bg-[#0767a1] text-white rounded-lg px-6 py-4 text-xl hover:bg-[#005183] cursor-pointer disabled:bg-[#56a0cd] disabled:text-gray-200 disabled:cursor-default after:content-['»']">{{ "CONTINUE" | translate }}&nbsp;</button>
         </div>
     </div>
 

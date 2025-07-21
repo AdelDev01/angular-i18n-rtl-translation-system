@@ -13,13 +13,14 @@ import { CommonModule } from '@angular/common';
   standalone: true,
   templateUrl: './singlep.component.html',
   styleUrls: ['./singlep.component.css'],
-  imports: [ LucideAngularModule, RouterModule, NgSelectModule, FormsModule, CommonModule]
+  imports: [ LucideAngularModule, RouterModule, NgSelectModule, FormsModule, CommonModule, TranslatePipe]
 })
 export class SinglepComponent implements OnInit {
   readonly Mail = Mail
   readonly User = User
   readonly Lock = Lock
     currentLanguage = 'it';
+  public isRequired = true;
   isRtl = false;
   showGroupNameInfo = false;
   showNumberInfo = false;

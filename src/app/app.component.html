@@ -1,10 +1,9 @@
 <nav class="w-full h-[var(--nav-h)] flex items-center justify-between px-[12vw] overflow-hidden" style="font-family: 'Montserrat', sans-serif;" [attr.dir]="isRtl ? 'rtl' : 'ltr'">
 
-  <a href="https://register-stg.wyd-reg.org/Welcome/?lang=en"
-     class="p-2 text-[#0171bc] rounded hover:text-[#015f9f] transition duration-200 font-medium before:content-['↩'] before:pr-2">Return to the main page</a>
+  <a routerLink="/home" class="p-2 text-[#0171bc] rounded hover:text-[#015f9f] transition duration-200 font-medium ltr:before:content-['↩'] rtl:before:content-['↪']">&nbsp;{{ "RETURN" | translate }}</a>
 
   <div class="flex items-center gap-4">
-    <span>Do you need help? <a href="https://register-stg.wyd-reg.org/Welcome/resources/pilgrims/Istruzioni_iscrizione_pellegrini_en.pdf" target="_blank" class="text-blue-900">See instructions</a></span>
+    <span> {{"HELP" | translate}} <a href="https://register-stg.wyd-reg.org/Welcome/resources/pilgrims/Istruzioni_iscrizione_pellegrini_en.pdf" target="_blank" class="text-[#0171bc] hover:text-[#015f9f]">{{"INSTRUCTIONS" | translate}}</a></span>
     <div class="flex items-center transition border border-gray-300 duration-200 bg-gray-200 active:bg-gray-500 rounded-sm shadow shadow-sm">
       <i-lucide [img]="Globe" class="w-4 h-4 text-slate-500"></i-lucide>
       <select [value]="currentLanguage" (change)="changeLanguage($event)" 
@@ -12,9 +11,13 @@
               id="languageSelect">
         <option value="it" selected>Italiano</option>
         <option value="en">English</option>
-        <option value="es">Español</option> 
+        <option value="es">Español</option>
+        <option value="fr">Français</option>
+        <option value="pt">Português</option>
+        <option value="de">Deutsch</option>
         <option value="ar">العربية</option>
         <option value="jp">日本語</option>
+        <option value="kr">한국어</option>
       </select>
     </div>
   </div>
