@@ -3,7 +3,7 @@
     <div class="flex justify-center items-start pt-3">
         <div class="bg-white w-[76.4vw] h-[21vh] shadow rounded justify-center flex flex-col relative">
             <div class="absolute logo top-1/2 -translate-y-1/2 pl-[2vw]" [class.right-0]="isRtl" [class.pr-[2vw]]="isRtl">
-                <a routerLink="/home">
+                <a routerLink="/">
                     <img src="assets/gmgLogo_en.png" alt="Pilgrim" class="h-[120px] w-auto object-contain cursor-pointer" />
                 </a>
             </div>
@@ -209,7 +209,7 @@
     </div>
     <div class="flex justify-center text-center">
         <div class="bg-gray-100 w-[76.4vw] h-[16.5vh] flex items-center justify-between rounded-b px-28">
-            <button routerLink="/home" class="bg-[#798d8f] text-white rounded-lg px-4 py-2 text-[15px] hover:bg-[#667a7c] cursor-pointer before:content-['«']">&nbsp;{{ "BACK" | translate }}</button>
+            <button routerLink="/" class="bg-[#798d8f] text-white rounded-lg px-4 py-2 text-[15px] hover:bg-[#667a7c] cursor-pointer before:content-['«']">&nbsp;{{ "BACK" | translate }}</button>
             <button [disabled]="true" class="bg-[#0767a1] text-white rounded-lg px-6 py-4 text-xl hover:bg-[#005183] cursor-pointer disabled:bg-[#56a0cd] disabled:text-gray-200 disabled:cursor-default after:content-['»']">{{ "CONTINUE" | translate }}&nbsp;</button>
         </div>
     </div>

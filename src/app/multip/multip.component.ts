@@ -115,7 +115,7 @@ getStepTitleKey(): string {
   goBack(): void {
     if (this.activeStep === 1) {
 
-      window.location.href = '/home';
+      window.location.href = '/';
     } else {
       this.setStep(this.activeStep - 1);
       this.scrollToTop();
