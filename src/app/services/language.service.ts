@@ -13,7 +13,7 @@ export class LanguageService {
   {
     const savedLang = typeof window !== 'undefined' ? localStorage.getItem('lang') : null;
 
-    this.translate.addLangs(['it', 'en', 'es', 'ar']);
+    this.translate.addLangs(['it', 'en', 'es', 'ar','jp','kr','fr','pt','de']);
     this.translate.setDefaultLang('it');
 
     this.useLanguage(savedLang || 'it');
